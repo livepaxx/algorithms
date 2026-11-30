@@ -41,7 +41,7 @@ class TestDiffusionAlgorithms(unittest.TestCase):  # створюємо тест
         self.assertEqual(graph_metrics["diameter"], 2)  # діаметр зірки завжди 2
         self.assertAlmostEqual(graph_metrics["clustering"], 0.0, places=4)  # кластеризація 0 бо нема трикутників
 
-    def test_seed_invariants_and_uniqueness(self):  # перевіряємо розмір та унікальність обраних вершин
+    def test_unique(self):  # перевіряємо розмір та унікальність обраних вершин
         graph = generate_graph("BA", n=80, avg_degree=4, seed=42)  # генеруємо BA граф
         k = 5  #бюджет
         #оцінювання поширення впливу із моделлю IC
@@ -82,7 +82,7 @@ class TestDiffusionAlgorithms(unittest.TestCase):  # створюємо тест
         # при p=1 мають активуватися всі вершини графа
         self.assertEqual(coverage_p1, 100.0)  
 
-    def test_reproducibility_with_fixed_seed(self):  # перевіряємо запуски при однакових параметрах 
+    def test_vidtv(self):  # перевіряємо запуски при однакових параметрах 
         graph = generate_graph("ER", n=50, avg_degree=4, seed=7)
         seeds = voterank_1_seeds(graph, k=4)
         ic_1 = independent_cascade(graph, seeds, p=0.08, runs=50, seed=42)  # перший запуск ic
@@ -93,7 +93,7 @@ class TestDiffusionAlgorithms(unittest.TestCase):  # створюємо тест
         self.assertEqual(lt_1, lt_2)  # результати мають бути ідентичними при однакових параметрах
 
     # перевірка виділення найбільшої компоненти зв’язності
-    def test_largest_connected_component_handling(self):  
+    def test_largest_connected_component(self):  
         disconnected = nx.Graph()  # незв’язний граф
         disconnected.add_edges_from([(1, 2), (2, 3), (3, 1)])  #  компонента з 3 вершин
         disconnected.add_edge(10, 11)  # друга компонента з 2 вершин
